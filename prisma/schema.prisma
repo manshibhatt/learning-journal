@@ -1,0 +1,22 @@
+// Prisma schema: describes our database tables.
+// (Like a JPA @Entity class in Java.)
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// The connection URL lives in prisma.config.ts (read from .env)
+datasource db {
+  provider = "postgresql"
+}
+
+// One row = one thing I learned
+model Entry {
+  id        String   @id @default(cuid())
+  question  String
+  answer    String
+  tags      String[] // Postgres array, e.g. ["nextjs", "react"]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
